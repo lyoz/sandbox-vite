@@ -2,9 +2,10 @@ import eslint from "@eslint/js";
 import prettierConfig from "eslint-config-prettier/flat";
 import reactPlugin from "eslint-plugin-react";
 import * as reactHooksPlugin from "eslint-plugin-react-hooks";
+import { defineConfig } from "eslint/config";
 import tseslint from "typescript-eslint";
 
-export default tseslint.config(
+export default defineConfig(
 	{
 		ignores: ["dist/"],
 	},
