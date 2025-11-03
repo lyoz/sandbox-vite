@@ -4,12 +4,20 @@ import { Provider } from "react-redux";
 import { App } from "./App";
 import { store } from "./app/store";
 
-const container = document.getElementById("root");
-const root = createRoot(container!);
-root.render(
-	<StrictMode>
-		<Provider store={store}>
-			<App />
-		</Provider>
-	</StrictMode>,
-);
+const enableMocking = async () => {
+	if (import.meta.env.MODE !== "development") return;
+	const { worker } = await import("./mocks/browser");
+	return worker.start();
+};
+
+enableMocking().then(() => {
+	const container = document.getElementById("root");
+	const root = createRoot(container!);
+	root.render(
+		<StrictMode>
+			<Provider store={store}>
+				<App />
+			</Provider>
+		</StrictMode>,
+	);
+});
