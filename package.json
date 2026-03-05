@@ -5,9 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc --build && vite build",
     "preview": "vite preview",
-    "watch": "tsc -b --watch",
+    "watch": "tsc --build --watch",
     "format": "prettier --write .",
     "lint": "eslint ."
   },
